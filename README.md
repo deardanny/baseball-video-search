@@ -2,6 +2,8 @@
 
 **Daniel (Heedong) Jang · CMU Computer Vision course project · November 2026**
 
+[View project](https://hdjang.com/projects/baseball/) · [Experiment report](REPORT.md)
+
 A small, reproducible pipeline that turns baseball video into searchable data: source clips → timestamped frames → CLIP image vectors → SQLite → text-to-frame similarity → clip-level rankings → human relevance evaluation.
 
 The useful result is a working data pipeline and an auditable error-analysis process. On one **16-clip development query**, a posture-specific prompt moved the first relevant bunt clip from rank **3 to 1**. Precision@3 stayed **33.3%** and Recall@3 stayed **50%**. This is not a held-out accuracy claim.
