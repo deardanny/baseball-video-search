@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parent
 encoder=importlib.import_module('04_vectors')
 
 def load_index():
-    con=sqlite3.connect(ROOT/'data/baseball.sqlite')
+    con=sqlite3.connect((ROOT/'data/baseball.sqlite').as_uri()+'?mode=ro',uri=True)
     con.row_factory=sqlite3.Row
     rows=con.execute('''SELECT f.*,e.vector,e.dimensions,e.dtype,e.model_revision,
       c.raw_path,c.source_category FROM frames f JOIN embeddings e USING(frame_id)

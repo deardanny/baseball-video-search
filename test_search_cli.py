@@ -4,7 +4,9 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import sqlite3
 import sys
+import tempfile
 import types
 import unittest
 from unittest.mock import patch
@@ -62,6 +64,16 @@ class SearchCliTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "evaluation index"):
                     self.cli.main()
         load.assert_called_once_with()
+
+    def test_missing_index_does_not_create_an_empty_database(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "data").mkdir()
+            database = root / "data/baseball.sqlite"
+            with patch.object(self.cli, "ROOT", root):
+                with self.assertRaises(sqlite3.OperationalError):
+                    self.cli.load_index()
+            self.assertFalse(database.exists(), "Search must not create a missing index")
 
 
 if __name__ == "__main__":

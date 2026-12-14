@@ -65,7 +65,7 @@ From the repository root, run the command-line input checks without installing M
 python3.12 -m unittest -v test_search_cli
 ```
 
-These three tests use stubbed model and retrieval dependencies. They check blank-query rejection, preservation of valid query options, and index access when `--query` is omitted; they do not validate retrieval quality or the generated index.
+These four tests use stubbed model and retrieval dependencies. They check blank-query rejection, preservation of valid query options, index access when `--query` is omitted, and rejection of a missing index without creating an empty database. Search opens SQLite in read-only mode; these checks do not validate retrieval quality or the generated index.
 
 ## Data and evaluation boundaries
 
